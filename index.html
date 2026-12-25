@@ -3,400 +3,531 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUFERCA C.A. | Ferretería y Materiales de Construcción en Maracay</title>
+  <title>RUFERCA C.A. | Ferretería y Materiales de Construcción — Maracay</title>
   <meta name="description" content="RUFERCA C.A. (RIF J-50834612-2) — Ferretería, herramientas eléctricas y manuales, materiales de construcción, electricidad, plomería y pinturas en Maracay, Edo. Aragua." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #d97706;
-      --primary-dark: #b45309;
-      --dark: #0f172a;
-      --slate: #334155;
-      --muted: #64748b;
-      --bg: #f8fafc;
-      --white: #ffffff;
-      --border: #e2e8f0;
+      --blue: #00529b;
+      --blue-bright: #0072ce;
+      --blue-hover: #003e78;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --whatsapp: #25d366;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: var(--dark);
+      font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
       background: var(--bg);
-      line-height: 1.6;
+      line-height: 1.5;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
 
-    /* Topbar */
-    .topbar {
-      background: var(--dark);
-      color: #cbd5e1;
-      font-size: 13px;
-      padding: 8px 0;
+    /* Top utility strip */
+    .utility-bar {
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 0;
+      background: var(--bg);
     }
-    .topbar-inner {
+    .utility-inner {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
-    .topbar strong { color: var(--white); }
+    .utility-left { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); }
+    .utility-right { display: flex; align-items: center; gap: 14px; }
 
-    /* Header */
+    /* Main Header */
     header {
-      background: var(--white);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 40;
     }
-    .nav {
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      padding: 12px 0 10px;
       gap: 16px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .brand img {
-      width: 46px;
       height: 46px;
+      width: auto;
       object-fit: contain;
-      border-radius: 8px;
     }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-name { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .nav-links {
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .brand-rif {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
+      gap: 18px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--slate);
+      color: var(--blue);
     }
-    .nav-links a:hover { color: var(--primary); }
-    .btn {
+    .header-link {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      transition: all 0.15s ease;
-      cursor: pointer;
+      gap: 5px;
+    }
+    .header-link:hover { text-decoration: underline; }
+
+    /* Search bar */
+    .search-row {
+      padding-bottom: 10px;
+    }
+    .search-box {
+      display: flex;
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .search-box input {
+      flex: 1;
       border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
     }
-    .btn-primary { background: var(--primary); color: var(--white); }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 1.5px solid rgba(255,255,255,0.35);
-    }
-    .btn-outline:hover { background: rgba(255,255,255,0.1); }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: var(--white);
-      padding: 72px 0;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(217, 119, 6, 0.2);
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-    .hero p {
-      color: #cbd5e1;
-      font-size: 17px;
-      margin-bottom: 28px;
-      max-width: 560px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 16px;
-      padding: 28px;
-    }
-    .hero-card h3 { font-size: 16px; margin-bottom: 16px; color: #fbbf24; }
-    .info-list { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
-    .info-list li strong { display: block; color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
-
-    /* Sections */
-    section { padding: 64px 0; }
-    .section-header { text-align: center; max-width: 640px; margin: 0 auto 44px; }
-    .section-header h2 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
-    .section-header p { color: var(--muted); font-size: 16px; }
-
-    /* Categories Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-    }
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: #fef3c7;
-      color: var(--primary-dark);
+    .search-box button {
+      background: var(--blue-bright);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      margin-bottom: 14px;
+      transition: background 0.15s;
     }
-    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: var(--muted); }
+    .search-box button:hover { background: var(--blue); }
 
-    /* Contact & Location */
-    .contact-section { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .contact-grid {
+    /* Subnav */
+    .subnav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 8px 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .subnav a:hover { color: var(--blue-hover); text-decoration: underline; }
+
+    /* Breadcrumb & Title */
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 14px 0 6px;
+    }
+    .breadcrumb strong { color: var(--blue); }
+    .page-title {
+      text-align: center;
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 800;
+      padding: 10px 0 24px;
+    }
+
+    /* Section Headings */
+    .section-title {
+      color: var(--blue);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    /* Category Grid (EPA clean white cards) */
+    .cat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 18px;
+      margin-bottom: 40px;
     }
-    .contact-box {
-      background: var(--bg);
+    .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #fff;
+    }
+    .cat-item:hover {
+      border-color: var(--border);
+      box-shadow: 0 4px 14px rgba(0, 82, 155, 0.06);
+    }
+    .cat-thumb {
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      background: var(--bg-soft);
+      border-radius: 8px;
+      color: #334155;
+    }
+    .cat-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .cat-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Banner */
+    .banner-wrap {
+      margin: 12px 0 42px;
+    }
+    .banner-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .banner-caption {
+      text-align: center;
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+
+    /* Brands */
+    .brands-section {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+    }
+    .brands-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .brand-pill {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      background: var(--bg-soft);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      letter-spacing: 0.03em;
     }
-    .contact-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
-    .contact-box p, .contact-box li { font-size: 14px; color: var(--slate); margin-bottom: 6px; }
-    .contact-box ul { list-style: none; }
+
+    /* Store Info / Contact */
+    .store-section {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .store-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .store-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .store-card p, .store-card li {
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .store-card ul { list-style: none; }
+    .map-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--blue-bright);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .map-link:hover { text-decoration: underline; }
 
     /* Footer */
     footer {
-      background: var(--dark);
-      color: #94a3b8;
-      padding: 44px 0 28px;
-      font-size: 13px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 12.5px;
+      color: var(--muted);
     }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 28px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      margin-bottom: 20px;
-    }
-    footer h4 { color: var(--white); font-size: 14px; margin-bottom: 12px; }
-    footer p { margin-bottom: 6px; }
-    .footer-bottom {
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      font-size: 12px;
     }
+    .footer-inner strong { color: var(--text); }
 
-    @media (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    /* Floating WhatsApp button (just like EPA) */
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      z-index: 60;
+      transition: transform 0.15s;
+    }
+    .wa-float:hover { transform: scale(1.06); }
+
+    @media (max-width: 900px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .store-grid { grid-template-columns: 1fr; }
+      .banner-img { height: 190px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <span><strong>RUFERCA C.A.</strong> &middot; RIF: <strong>J-50834612-2</strong></span>
-      <span>Maracay, Edo. Aragua &middot; Tel: <strong>+58 422-0330418</strong></span>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span>Venezuela ($)</span>
+      </div>
+      <div class="utility-right">
+        <span>RIF: <strong>J-50834612-2</strong></span>
+        <span>Tel: <strong>+58 422-0330418</strong></span>
+      </div>
     </div>
   </div>
 
   <header>
-    <div class="container nav">
-      <a href="#inicio" class="brand">
-        <img src="https://i.postimg.cc/90sqyg50/RUFERCA-logo-1000x1000.png" alt="Logo RUFERCA C.A." />
-        <div class="brand-text">
-          <span class="brand-name">RUFERCA C.A.</span>
-          <span class="brand-sub">Ferretería &amp; Construcción</span>
+    <div class="container">
+      <div class="header-top">
+        <a href="#inicio" class="brand">
+          <img src="https://i.postimg.cc/90sqyg50/RUFERCA-logo-1000x1000.png" alt="RUFERCA C.A. Logo" />
+          <div class="brand-title">
+            <span class="brand-name">RUFERCA C.A.</span>
+            <span class="brand-rif">Ferretería &amp; Construcción</span>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <a href="https://maps.app.goo.gl/6jvwxwV5KfFe1NxW7" target="_blank" rel="noopener" class="header-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Maracay
+          </a>
+          <a href="https://wa.me/584220330418" target="_blank" rel="noopener" class="header-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            0422-0330418
+          </a>
         </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#productos">Productos</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto y Horarios</a>
+      </div>
+
+      <div class="search-row">
+        <form class="search-box" onsubmit="buscarProducto(event)">
+          <input id="searchInput" type="text" placeholder="Buscar en toda la tienda (herramientas, cemento, cables, pinturas...)" />
+          <button type="submit" aria-label="Buscar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <nav class="subnav">
+        <a href="#categorias">Categorías</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#tienda">Tienda Maracay</a>
+        <a href="#tienda">Horarios</a>
+        <a href="https://wa.me/584220330418" target="_blank" rel="noopener">Cotizaciones al Mayor</a>
       </nav>
-      <a href="https://wa.me/584220330418" target="_blank" rel="noopener" class="btn btn-primary">
-        Cotizar por WhatsApp
-      </a>
     </div>
   </header>
 
-  <section id="inicio" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">Ferretería Integral en Maracay, Aragua</span>
-        <h1>Todo en ferretería, herramientas y materiales para tu obra o taller</h1>
-        <p>
-          En <strong>RUFERCA C.A.</strong> ofrecemos soluciones confiables en materiales de construcción, herramientas eléctricas y manuales, electricidad, plomería, pinturas y repuestos automotrices con atención personalizada.
-        </p>
-        <div class="hero-actions">
-          <a href="https://wa.me/584220330418" target="_blank" rel="noopener" class="btn btn-primary">
-            Escribir al +58 422-0330418
-          </a>
-          <a href="https://maps.app.goo.gl/6jvwxwV5KfFe1NxW7" target="_blank" rel="noopener" class="btn btn-outline">
-            Ver ubicación en Google Maps
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <h3>Información Oficial de la Empresa</h3>
-        <ul class="info-list">
-          <li>
-            <strong>Razón Social</strong>
-            RUFERCA C.A.
-          </li>
-          <li>
-            <strong>RIF</strong>
-            J-50834612-2
-          </li>
-          <li>
-            <strong>Dirección Fiscal y Tienda</strong>
-            Av. Los Cedros, Local Nro. 41, Maracay, Edo. Aragua (diagonal a Conexa)
-          </li>
-          <li>
-            <strong>Teléfono de Contacto</strong>
-            <a href="tel:+584220330418">+58 422-0330418 (0422-0330418)</a>
-          </li>
-        </ul>
-      </div>
+  <main id="inicio" class="container">
+    <div class="breadcrumb">
+      Inicio / Productos / <strong>Ferretería y Construcción</strong>
     </div>
-  </section>
 
-  <section id="productos">
-    <div class="container">
-      <div class="section-header">
-        <h2>Nuestras Líneas de Productos</h2>
-        <p>Contamos con amplio inventario al detal y al mayor para profesionales, contratistas, talleres y hogar.</p>
+    <h1 class="page-title">Ferretería y Suministros — RUFERCA C.A.</h1>
+
+    <section id="categorias">
+      <h2 class="section-title">Comprar por categorías</h2>
+      <div class="cat-grid" id="catGrid">
+        <a class="cat-item" data-tags="herramientas electricas taladro esmeril sierra" href="https://wa.me/584220330418?text=Hola%20RUFERCA,%20deseo%20informaci%C3%B3n%20sobre%20Herramientas%20El%C3%A9ctricas" target="_blank" rel="noopener">
+          <div class="cat-thumb">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 7h4a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-4V7z"/><path d="M4 9h10v4H4z"/><path d="M9 13v6a2 2 0 0 0 2 2h2l-1-8"/><path d="M2 11h2"/></svg>
+          </div>
+          <span class="cat-name">Herramientas Eléctricas</span>
+          <span class="cat-desc">Taladros, esmeriles, sierras y taller</span>
+        </a>
+
+        <a class="cat-item" data-tags="herramientas manuales martillo llaves alicates destornilladores" href="https://wa.me/584220330418?text=Hola%20RUFERCA,%20deseo%20informaci%C3%B3n%20sobre%20Herramientas%20Manuales" target="_blank" rel="noopener">
+          <div class="cat-thumb">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <span class="cat-name">Herramientas Manuales</span>
+          <span class="cat-desc">Llaves, alicates, brocas y consumibles</span>
+        </a>
+
+        <a class="cat-item" data-tags="construccion acero hierro cemento mortero impermeabilizacion manto" href="https://wa.me/584220330418?text=Hola%20RUFERCA,%20deseo%20informaci%C3%B3n%20sobre%20Construcci%C3%B3n%20y%20Acero" target="_blank" rel="noopener">
+          <div class="cat-thumb">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="10" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="5" rx="1"/><rect x="3" y="16" width="18" height="5" rx="1"/></svg>
+          </div>
+          <span class="cat-name">Construcción y Acero</span>
+          <span class="cat-desc">Cementos, acero, hierro e impermeabilización</span>
+        </a>
+
+        <a class="cat-item" data-tags="electricidad iluminacion cables conductores canalizacion cajas bombillos" href="https://wa.me/584220330418?text=Hola%20RUFERCA,%20deseo%20informaci%C3%B3n%20sobre%20Electricidad%20e%20Iluminaci%C3%B3n" target="_blank" rel="noopener">
+          <div class="cat-thumb">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <span class="cat-name">Electricidad e Iluminación</span>
+          <span class="cat-desc">Cables, canalización, mecanismos y LED</span>
+        </a>
+
+        <a class="cat-item" data-tags="plomeria griferia cpvc llaves paso tuberias agua" href="https://wa.me/584220330418?text=Hola%20RUFERCA,%20deseo%20informaci%C3%B3n%20sobre%20Plomer%C3%ADa%20y%20Grifer%C3%ADa" target="_blank" rel="noopener">
+          <div class="cat-thumb">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <span class="cat-name">Plomería y Grifería</span>
+          <span class="cat-desc">CPVC, grifería y llaves de paso</span>
+        </a>
+
+        <a class="cat-item" data-tags="pinturas esmaltes solventes adhesivos selladores brochas rodillos" href="https://wa.me/584220330418?text=Hola%20RUFERCA,%20deseo%20informaci%C3%B3n%20sobre%20Pinturas%20y%20Solventes" target="_blank" rel="noopener">
+          <div class="cat-thumb">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="6" rx="1"/><path d="M17 7h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7v7"/></svg>
+          </div>
+          <span class="cat-name">Pinturas y Solventes</span>
+          <span class="cat-desc">Esmaltes, adhesivos, selladores y brochas</span>
+        </a>
+
+        <a class="cat-item" data-tags="cerrajeria candados cerraduras fijacion clavos remaches tornillos" href="https://wa.me/584220330418?text=Hola%20RUFERCA,%20deseo%20informaci%C3%B3n%20sobre%20Cerrajer%C3%ADa%20y%20Fijaci%C3%B3n" target="_blank" rel="noopener">
+          <div class="cat-thumb">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <span class="cat-name">Cerrajería y Fijación</span>
+          <span class="cat-desc">Candados, cerraduras, clavos y remaches</span>
+        </a>
+
+        <a class="cat-item" data-tags="soldadura automotriz lubricantes fluidos latoneria gas sopletes" href="https://wa.me/584220330418?text=Hola%20RUFERCA,%20deseo%20informaci%C3%B3n%20sobre%20Soldadura%20y%20Automotriz" target="_blank" rel="noopener">
+          <div class="cat-thumb">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+          </div>
+          <span class="cat-name">Soldadura y Automotriz</span>
+          <span class="cat-desc">Equipos de soldar, sopletes y lubricantes</span>
+        </a>
       </div>
-      <div class="grid">
-        <div class="card">
-          <div class="card-icon">🔨</div>
-          <h3>Herramientas y Equipos</h3>
-          <p>Herramientas manuales, eléctricas, de taller, consumibles, brocas y equipos de soldadura para uso profesional e industrial.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🧱</div>
-          <h3>Construcción y Acero</h3>
-          <p>Acero y hierro, cementos, morteros, impermeabilización, mantos asfálticos, adhesivos y selladores de alta resistencia.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3>Electricidad e Iluminación</h3>
-          <p>Cables y conductores, canalización, cajas, dispositivos, mecanismos eléctricos e iluminación residencial e industrial.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🚰</div>
-          <h3>Plomería y Grifería</h3>
-          <p>Tuberías y conexiones CPVC para agua caliente, grifería, llaves de paso y accesorios para instalaciones sanitarias.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3>Pinturas y Solventes</h3>
-          <p>Pinturas arquitectónicas, esmaltes, solventes, brochas, rodillos y línea especializada de latonería y pintura automotriz.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🔒</div>
-          <h3>Cerrajería y Automotriz</h3>
-          <p>Cerraduras de embutir, candados, fijaciones mecánicas, fluidos, lubricantes y electricidad automotriz.</p>
-        </div>
-      </div>
+    </section>
+
+    <div class="banner-wrap">
+      <img src="./banner.jpg" alt="Mostrador de ferretería y herramientas RUFERCA C.A." class="banner-img" />
+      <p class="banner-caption">Todo para su obra, taller y hogar: herramientas, materiales de construcción y más.</p>
     </div>
-  </section>
 
-  <section id="nosotros" style="padding-top: 0;">
-    <div class="container">
-      <div class="card" style="padding: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
-        <div style="max-width: 680px;">
-          <h2 style="font-size: 24px; margin-bottom: 10px;">Sobre RUFERCA C.A.</h2>
-          <p style="color: var(--slate); font-size: 15px;">
-            Somos una empresa venezolana legalmente constituida en la ciudad de Maracay, estado Aragua, dedicada a la comercialización y distribución de artículos ferreteros, materiales de construcción y suministros industriales. Brindamos asesoría técnica, presupuestos rápidos y despachos confiables.
-          </p>
-        </div>
-        <div>
-          <a href="tel:+584220330418" class="btn btn-primary">Llamar: 0422-0330418</a>
-        </div>
+    <section id="marcas" class="brands-section">
+      <h2 class="section-title" style="text-align: center;">Marcas disponibles en tienda</h2>
+      <div class="brands-grid">
+        <span class="brand-pill">BOSCH</span>
+        <span class="brand-pill">3M</span>
+        <span class="brand-pill">BELLOTA</span>
+        <span class="brand-pill">BTICINO</span>
+        <span class="brand-pill">CISA</span>
+        <span class="brand-pill">BRUFER</span>
+        <span class="brand-pill">CINDU</span>
+        <span class="brand-pill">AQUA PLUS</span>
+        <span class="brand-pill">CELOVEN</span>
+        <span class="brand-pill">ASMACO</span>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section id="contacto" class="contact-section">
+  <section id="tienda" class="store-section">
     <div class="container">
-      <div class="section-header">
-        <h2>Contacto y Horarios de Atención</h2>
-        <p>Visítanos en nuestra sede física en Maracay o contáctanos por teléfono y WhatsApp.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-box">
-          <h3>📍 Dirección</h3>
-          <p><strong>RUFERCA C.A.</strong> (RIF: J-50834612-2)</p>
+      <h2 class="section-title">Información de Tienda y Contacto</h2>
+      <div class="store-grid">
+        <div class="store-card">
+          <h3>Razón Social y Dirección</h3>
+          <p><strong>RUFERCA C.A.</strong></p>
+          <p>RIF: <strong>J-50834612-2</strong></p>
           <p>Av. Los Cedros, Local Nro. 41, Maracay, Edo. Aragua (diagonal a Conexa)</p>
-          <p style="margin-top: 12px;">
-            <a href="https://maps.app.goo.gl/6jvwxwV5KfFe1NxW7" target="_blank" rel="noopener" style="color: var(--primary-dark); font-weight: 600;">
-              Abrir en Google Maps &rarr;
-            </a>
-          </p>
+          <a href="https://maps.app.goo.gl/6jvwxwV5KfFe1NxW7" target="_blank" rel="noopener" class="map-link">
+            Ver ubicación en Google Maps &rarr;
+          </a>
         </div>
-        <div class="contact-box">
-          <h3>📞 Teléfono y WhatsApp</h3>
-          <p>Atención comercial, cotizaciones y pedidos:</p>
-          <p style="font-size: 18px; font-weight: 700; color: var(--dark); margin: 8px 0;">
+
+        <div class="store-card">
+          <h3>Teléfonos y Atención</h3>
+          <p>Ventas al detal y al mayor en Maracay:</p>
+          <p style="font-size: 16px; font-weight: 800; color: var(--blue); margin: 8px 0;">
             <a href="tel:+584220330418">+58 422-0330418</a>
           </p>
-          <p>Número local: 0422-0330418</p>
+          <p>Teléfono local: 0422-0330418</p>
+          <a href="https://wa.me/584220330418" target="_blank" rel="noopener" class="map-link">
+            Escribir por WhatsApp &rarr;
+          </a>
         </div>
-        <div class="contact-box">
-          <h3>🕒 Horario de Atención</h3>
+
+        <div class="store-card">
+          <h3>Horarios de Atención</h3>
           <ul>
-            <li>Lunes a Viernes: 8:00 AM a 5:00 PM (corrido)</li>
-            <li>Sábados: 8:00 AM a 3:00 PM (corrido)</li>
-            <li>Domingos: Cerrado</li>
+            <li><strong>Lunes a Viernes:</strong> 8:00 AM a 5:00 PM (corrido)</li>
+            <li><strong>Sábados:</strong> 8:00 AM a 3:00 PM (corrido)</li>
+            <li><strong>Domingos:</strong> Cerrado</li>
           </ul>
         </div>
       </div>
@@ -404,32 +535,36 @@
   </section>
 
   <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>RUFERCA C.A.</h4>
-          <p>RIF: J-50834612-2</p>
-          <p>Ferretería y Materiales de Construcción</p>
-        </div>
-        <div>
-          <h4>Ubicación</h4>
-          <p>Av. Los Cedros, Local Nro. 41</p>
-          <p>Maracay, Edo. Aragua (diagonal a Conexa)</p>
-          <p>Venezuela</p>
-        </div>
-        <div>
-          <h4>Contacto Directo</h4>
-          <p>Teléfono / WhatsApp: +58 422-0330418</p>
-          <p>Lunes a Viernes: 8:00 AM – 5:00 PM</p>
-          <p>Sábados: 8:00 AM – 3:00 PM</p>
-        </div>
+    <div class="container footer-inner">
+      <div>
+        <strong>RUFERCA C.A.</strong> &middot; RIF: J-50834612-2 &middot; Av. Los Cedros, Local Nro. 41, Maracay, Edo. Aragua
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 RUFERCA C.A. (RIF J-50834612-2). Todos los derechos reservados.</span>
-        <span>Maracay, Estado Aragua, Venezuela</span>
+      <div>
+        Tel: <strong>+58 422-0330418</strong> &middot; &copy; 2026 RUFERCA C.A.
       </div>
     </div>
   </footer>
 
+  <a href="https://wa.me/584220330418" target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.07-1.33-5.07-4.42-5.22-4.63-.15-.21-1.25-1.66-1.25-3.17s.79-2.25 1.07-2.55c.28-.31.61-.38.82-.38h.59c.19 0 .45-.07.7.53.26.63.89 2.17.97 2.33.08.15.13.34.03.54-.1.21-.15.34-.3.52-.15.18-.32.4-.46.54-.15.15-.31.32-.13.62.18.31.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.47 1.52.31.15.49.13.67-.08.18-.21.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.59.36.07.13.07.75-.17 1.43z"/></svg>
+  </a>
+
+  <script>
+    function buscarProducto(e) {
+      e.preventDefault();
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('#catGrid .cat-item');
+      let found = 0;
+      cards.forEach(c => {
+        const text = (c.innerText + ' ' + (c.dataset.tags || '')).toLowerCase();
+        const match = !q || text.includes(q);
+        c.style.display = match ? 'flex' : 'none';
+        if (match) found++;
+      });
+      if (q && found === 0) {
+        window.open('https://wa.me/584220330418?text=' + encodeURIComponent('Hola RUFERCA, estoy buscando: ' + q), '_blank');
+      }
+    }
+  </script>
 </body>
 </html>
