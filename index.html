@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUFERCA C.A. | Ferretería y Materiales de Construcción en Maracay</title>
+  <meta name="description" content="RUFERCA C.A. (RIF J-50834612-2) — Ferretería, herramientas eléctricas y manuales, materiales de construcción, electricidad, plomería y pinturas en Maracay, Edo. Aragua." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--dark);
+      color: #cbd5e1;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar strong { color: var(--white); }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--primary); color: var(--white); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--white);
+      padding: 72px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 17px;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .hero-card h3 { font-size: 16px; margin-bottom: 16px; color: #fbbf24; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+    .info-list li strong { display: block; color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+    .section-header h2 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+    .section-header p { color: var(--muted); font-size: 16px; }
+
+    /* Categories Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Contact & Location */
+    .contact-section { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .contact-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .contact-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+    .contact-box p, .contact-box li { font-size: 14px; color: var(--slate); margin-bottom: 6px; }
+    .contact-box ul { list-style: none; }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #94a3b8;
+      padding: 44px 0 28px;
+      font-size: 13px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 20px;
+    }
+    footer h4 { color: var(--white); font-size: 14px; margin-bottom: 12px; }
+    footer p { margin-bottom: 6px; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>RUFERCA C.A.</strong> &middot; RIF: <strong>J-50834612-2</strong></span>
+      <span>Maracay, Edo. Aragua &middot; Tel: <strong>+58 422-0330418</strong></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <img src="https://i.postimg.cc/90sqyg50/RUFERCA-logo-1000x1000.png" alt="Logo RUFERCA C.A." />
+        <div class="brand-text">
+          <span class="brand-name">RUFERCA C.A.</span>
+          <span class="brand-sub">Ferretería &amp; Construcción</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto y Horarios</a>
+      </nav>
+      <a href="https://wa.me/584220330418" target="_blank" rel="noopener" class="btn btn-primary">
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Ferretería Integral en Maracay, Aragua</span>
+        <h1>Todo en ferretería, herramientas y materiales para tu obra o taller</h1>
+        <p>
+          En <strong>RUFERCA C.A.</strong> ofrecemos soluciones confiables en materiales de construcción, herramientas eléctricas y manuales, electricidad, plomería, pinturas y repuestos automotrices con atención personalizada.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/584220330418" target="_blank" rel="noopener" class="btn btn-primary">
+            Escribir al +58 422-0330418
+          </a>
+          <a href="https://maps.app.goo.gl/6jvwxwV5KfFe1NxW7" target="_blank" rel="noopener" class="btn btn-outline">
+            Ver ubicación en Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Información Oficial de la Empresa</h3>
+        <ul class="info-list">
+          <li>
+            <strong>Razón Social</strong>
+            RUFERCA C.A.
+          </li>
+          <li>
+            <strong>RIF</strong>
+            J-50834612-2
+          </li>
+          <li>
+            <strong>Dirección Fiscal y Tienda</strong>
+            Av. Los Cedros, Local Nro. 41, Maracay, Edo. Aragua (diagonal a Conexa)
+          </li>
+          <li>
+            <strong>Teléfono de Contacto</strong>
+            <a href="tel:+584220330418">+58 422-0330418 (0422-0330418)</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="productos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nuestras Líneas de Productos</h2>
+        <p>Contamos con amplio inventario al detal y al mayor para profesionales, contratistas, talleres y hogar.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🔨</div>
+          <h3>Herramientas y Equipos</h3>
+          <p>Herramientas manuales, eléctricas, de taller, consumibles, brocas y equipos de soldadura para uso profesional e industrial.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧱</div>
+          <h3>Construcción y Acero</h3>
+          <p>Acero y hierro, cementos, morteros, impermeabilización, mantos asfálticos, adhesivos y selladores de alta resistencia.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Electricidad e Iluminación</h3>
+          <p>Cables y conductores, canalización, cajas, dispositivos, mecanismos eléctricos e iluminación residencial e industrial.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🚰</div>
+          <h3>Plomería y Grifería</h3>
+          <p>Tuberías y conexiones CPVC para agua caliente, grifería, llaves de paso y accesorios para instalaciones sanitarias.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <h3>Pinturas y Solventes</h3>
+          <p>Pinturas arquitectónicas, esmaltes, solventes, brochas, rodillos y línea especializada de latonería y pintura automotriz.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Cerrajería y Automotriz</h3>
+          <p>Cerraduras de embutir, candados, fijaciones mecánicas, fluidos, lubricantes y electricidad automotriz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" style="padding-top: 0;">
+    <div class="container">
+      <div class="card" style="padding: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+        <div style="max-width: 680px;">
+          <h2 style="font-size: 24px; margin-bottom: 10px;">Sobre RUFERCA C.A.</h2>
+          <p style="color: var(--slate); font-size: 15px;">
+            Somos una empresa venezolana legalmente constituida en la ciudad de Maracay, estado Aragua, dedicada a la comercialización y distribución de artículos ferreteros, materiales de construcción y suministros industriales. Brindamos asesoría técnica, presupuestos rápidos y despachos confiables.
+          </p>
+        </div>
+        <div>
+          <a href="tel:+584220330418" class="btn btn-primary">Llamar: 0422-0330418</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contacto y Horarios de Atención</h2>
+        <p>Visítanos en nuestra sede física en Maracay o contáctanos por teléfono y WhatsApp.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>📍 Dirección</h3>
+          <p><strong>RUFERCA C.A.</strong> (RIF: J-50834612-2)</p>
+          <p>Av. Los Cedros, Local Nro. 41, Maracay, Edo. Aragua (diagonal a Conexa)</p>
+          <p style="margin-top: 12px;">
+            <a href="https://maps.app.goo.gl/6jvwxwV5KfFe1NxW7" target="_blank" rel="noopener" style="color: var(--primary-dark); font-weight: 600;">
+              Abrir en Google Maps &rarr;
+            </a>
+          </p>
+        </div>
+        <div class="contact-box">
+          <h3>📞 Teléfono y WhatsApp</h3>
+          <p>Atención comercial, cotizaciones y pedidos:</p>
+          <p style="font-size: 18px; font-weight: 700; color: var(--dark); margin: 8px 0;">
+            <a href="tel:+584220330418">+58 422-0330418</a>
+          </p>
+          <p>Número local: 0422-0330418</p>
+        </div>
+        <div class="contact-box">
+          <h3>🕒 Horario de Atención</h3>
+          <ul>
+            <li>Lunes a Viernes: 8:00 AM a 5:00 PM (corrido)</li>
+            <li>Sábados: 8:00 AM a 3:00 PM (corrido)</li>
+            <li>Domingos: Cerrado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>RUFERCA C.A.</h4>
+          <p>RIF: J-50834612-2</p>
+          <p>Ferretería y Materiales de Construcción</p>
+        </div>
+        <div>
+          <h4>Ubicación</h4>
+          <p>Av. Los Cedros, Local Nro. 41</p>
+          <p>Maracay, Edo. Aragua (diagonal a Conexa)</p>
+          <p>Venezuela</p>
+        </div>
+        <div>
+          <h4>Contacto Directo</h4>
+          <p>Teléfono / WhatsApp: +58 422-0330418</p>
+          <p>Lunes a Viernes: 8:00 AM – 5:00 PM</p>
+          <p>Sábados: 8:00 AM – 3:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 RUFERCA C.A. (RIF J-50834612-2). Todos los derechos reservados.</span>
+        <span>Maracay, Estado Aragua, Venezuela</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
