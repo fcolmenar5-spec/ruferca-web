@@ -67,28 +67,16 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .brand img {
-      height: 46px;
+      height: 84px;
       width: auto;
       object-fit: contain;
+      display: block;
     }
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-    }
-    .brand-name {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--blue);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .brand-rif {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
+    @media (max-width: 640px) {
+      .brand img { height: 64px; }
     }
     .header-actions {
       display: flex;
@@ -360,11 +348,7 @@
     <div class="container">
       <div class="header-top">
         <a href="#inicio" class="brand">
-          <img src="https://i.postimg.cc/90sqyg50/RUFERCA-logo-1000x1000.png" alt="RUFERCA C.A. Logo" />
-          <div class="brand-title">
-            <span class="brand-name">RUFERCA C.A.</span>
-            <span class="brand-rif">Ferretería &amp; Construcción</span>
-          </div>
+          <img src="https://cdn.jsdelivr.net/gh/fcolmenar5-spec/ruferca-web@main/logo.png" alt="RUFERCA - Ferretería en general" />
         </a>
 
         <div class="header-actions">
@@ -400,10 +384,10 @@
 
   <main id="inicio" class="container">
     <div class="breadcrumb">
-      Inicio / Productos / <strong>Ferretería y Construcción</strong>
+      Inicio / Productos / <strong>Ferretería en general</strong>
     </div>
 
-    <h1 class="page-title">Ferretería y Suministros — RUFERCA C.A.</h1>
+    <h1 class="page-title">RUFERCA &mdash; Ferretería en general</h1>
 
     <section id="categorias">
       <h2 class="section-title">Comprar por categorías</h2>
